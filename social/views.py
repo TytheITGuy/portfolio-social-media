@@ -3,7 +3,6 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from django.db import IntegrityError
 
 from .models import Post, Like
 from .serializers import PostSerializer, MeSerializer
@@ -36,11 +35,10 @@ class PostViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=["post"], permission_classes=[IsAuthenticated])
     def like(self, request, pk=None):
         post = self.get_object()
-        try:
-            Like.objects.create(user=request.user, post=post)
+        _, created = Like.objects.get_or_create(user=request.user, post=post)
+        if created:
             return Response({"detail": "Liked"}, status=status.HTTP_201_CREATED)
-        except IntegrityError:
-            return Response({"detail": "Already liked"}, status=status.HTTP_200_OK)
+        return Response({"detail": "Already liked"}, status=status.HTTP_200_OK)
 
     @action(detail=True, methods=["delete"], permission_classes=[IsAuthenticated])
     def unlike(self, request, pk=None):
