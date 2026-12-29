@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 from .models import Post, Like
 from .serializers import PostSerializer, MeSerializer
 from .permissions import IsOwnerOrReadOnly
+from .paginations import StandardResultsSetPagination
 
 from rest_framework.generics import RetrieveAPIView
 from .models import Profile
@@ -18,6 +19,7 @@ from .serializers import ProfileSerializer
 class PostViewSet(viewsets.ModelViewSet):
     serializer_class = PostSerializer
     permission_classes = [IsAuthenticatedOrReadOnly, IsOwnerOrReadOnly]
+    pagination_class = StandardResultsSetPagination
 
     def get_queryset(self):
         queryset = Post.objects.all().order_by("-created_at")

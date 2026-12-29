@@ -99,3 +99,13 @@ class LikeTests(APITestCase):
         response = self.client.get(f"/api/posts/{self.post.id}/")
         self.assertEqual(response.data["like_count"], 1)
         self.assertTrue(response.data["liked_by_me"])
+        
+
+class PaginationTests(APITestCase):
+    def test_page_size_query_param(self):
+        user = User.objects.create_user(username="carol", password="pass12345")
+        for i in range(15):
+            Post.objects.create(author=user, content=f"Post {i}")
+        response = self.client.get("/api/posts/?page_size=5")
+        self.assertEqual(len(response.data["results"]), 5)
+        self.assertEqual(response.data["count"], 15)
