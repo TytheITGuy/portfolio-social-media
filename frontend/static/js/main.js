@@ -146,7 +146,7 @@ function attachEditHandlers() {
           .then(res => res.json())
           .then(updated => {
 
-            contentEl.innerHTML = updated.content;
+            contentEl.textContent = updated.content;
             btn.style.display = "inline";
 
           });
@@ -159,7 +159,7 @@ function attachEditHandlers() {
 }
 function addPostToTop(post) {
   const container = document.getElementById('posts-container');
-  contentEl.textContent = updated.content;
+ 
 
   const div = document.createElement("div");
   div.classList.add("post-card");
