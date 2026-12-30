@@ -193,9 +193,9 @@ function renderFeed(posts) {
     div.classList.add("post-card");
 
     div.innerHTML = `
-      <div class="post-author">${post.author_username}</div>
+      <div class="post-author">${escapeHTML(post.author_username)}</div>
       <div class="post-time">${new Date(post.created_at).toLocaleString()}</div>
-      <p>${post.content}</p>
+      <p>${escapeHTML(post.content)}</p>
 
       <strong>Likes: <span class="like-count">${post.like_count}</span></strong>
       <br><br>

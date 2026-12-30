@@ -5,6 +5,12 @@ function getCSRFToken() {
     ?.split("=")[1];
 }
 
+function escapeHTML(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
 function renderPosts(posts, isProfilePage = false) {
   const container = document.getElementById("posts-container");
   container.innerHTML = "";
@@ -14,9 +20,9 @@ function renderPosts(posts, isProfilePage = false) {
     div.classList.add("post-card");
 
     div.innerHTML = `
-      <div><strong>${post.author_username}</strong></div>
+      <div><strong>${escapeHTML(post.author_username)}</strong></div>
       <div>${new Date(post.created_at).toLocaleString()}</div>
-      <p>${post.content}</p>
+      <p>${escapeHTML(post.content)}</p>
 
       <strong>Likes: <span class="like-count">${post.like_count}</span></strong>
       <br><br>
@@ -113,7 +119,7 @@ function attachEditHandlers() {
       const originalText = contentEl.innerText;
 
       contentEl.innerHTML = `
-        <textarea class="edit-area">${originalText}</textarea>
+        <textarea class="edit-area">${escapeHTML(originalText)}</textarea>
         <br>
         <button class="save-btn">Save</button>
       `;
@@ -153,14 +159,14 @@ function attachEditHandlers() {
 }
 function addPostToTop(post) {
   const container = document.getElementById('posts-container');
-  container.innerHTML = "";
+  contentEl.textContent = updated.content;
 
   const div = document.createElement("div");
   div.classList.add("post-card");
 
   div.innerHTML = `
-    <strong>${post.author_username}</strong><br>
-    <p>${post.content}</p>
+    <strong>${escapeHTML(post.author_username)}</strong><br>
+    <p>${escapeHTML(post.content)}</p>
     <small>${new Date(post.created_at).toLocaleString()}</small>
     <br>
 
