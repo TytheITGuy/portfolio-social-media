@@ -1,34 +1,19 @@
+{% extends "frontend/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Feed</title>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
+{% block title %}Feed{% endblock %}
 
-<body>
+{% block content %}
 
-
-<div class="navbar">
-
-  <div class="logo">
-    <strong>SocialApp</strong>
-  </div>
-
-  <div class="nav-links">
-    <a href="/feed/">Feed</a>
-    <a href="/profile/{{ request.user.username }}/">Profile</a>
-    <a href="/logout/">Logout</a>
-  </div>
-
-</div>
 
 <div class="feed-container">
     <h2>Global Feed</h2>
     <div id="feed-posts"></div>
 </div>
+
+{% endblock %}
+
+{% block scripts %}
 
 <script>
 
@@ -212,7 +197,7 @@ function attachEditHandlers() {
 
 </script>
 
-<script src="{% static 'js/main.js' %}"></script>
+{% endblock %}
 
 </body>
 </html>

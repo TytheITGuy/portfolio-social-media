@@ -1,31 +1,9 @@
+{% extends "frontend/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Profile</title>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
+{% block title %}{{ username }}{% endblock %}
 
-<body>
-
-<div class="navbar">
-
-  <div class="logo">
-    <strong>SocialApp</strong>
-  </div>
-
-  <div class="nav-links">
-    <a href="/feed/">Feed</a>
-    <a href="/profile/{{ username }}/">Profile</a>
-    <a href="/logout/">Logout</a>
-  </div>
-
-</div>
-
+{% block content %}
 <div class="container">
 
   <div class="profile-card">
@@ -48,6 +26,10 @@
   <div id="posts-container"></div>
 
 </div>
+
+{% endblock %}
+
+{% block scripts %}
 
 <script src="{% static 'js/main.js' %}"></script>
 
@@ -125,5 +107,4 @@ document.getElementById("create-post-btn")
 });
 </script>
 
-</body>
-</html>
+{% endblock %}

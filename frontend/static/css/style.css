@@ -167,33 +167,47 @@ button:active {
 
 /* ---------- Navbar ---------- */
 .navbar {
-    background: #000000;
-    padding: 16px 40px;
+    position: sticky;
+    top: 16px;
+    z-index: 10;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 16px auto 0;
+    padding: 10px 12px 10px 24px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 60px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    gap: 40px;
+    background: rgba(11, 18, 32, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 12px 32px rgba(11, 18, 32, 0.28),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .logo {
     color: white;
-    font-size: 24px;
-    font-weight: bold;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
 }
 
 .nav-links {
     display: flex;
-    gap: 35px;
+    gap: 4px;
 }
 
 .nav-links a {
-    color: #f9fafb;
+    color: #e2e8f0;
     text-decoration: none;
-    font-weight: 500;
-    transition: color 0.15s ease;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .nav-links a:hover {
-    color: #60a5fa;
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
 }
