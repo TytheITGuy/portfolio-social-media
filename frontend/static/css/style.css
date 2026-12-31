@@ -2,9 +2,15 @@
 :root {
     --blue: #2563eb;
     --blue-dark: #1d4ed8;
+    --blue-light: #60a5fa;
+    --sky: #38bdf8;
+    --indigo: #818cf8;
     --ink: #0b1220;
     --muted: #64748b;
     --line: #e2e8f0;
+    --radius-card: 24px;
+    --radius-pill: 999px;
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 body {
@@ -14,7 +20,7 @@ body {
         radial-gradient(900px 500px at 10% 0px, rgba(99, 102, 241, 0.45), transparent 70%),
         linear-gradient(180deg, #1d4ed8 0px, #2563eb 170px, #dbeafe 400px, #f1f5f9 100%);
     background-repeat: no-repeat;
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-family: var(--font);
     color: var(--ink);
     margin: 0;
     min-height: 100vh;
