@@ -1,6 +1,6 @@
-# Social Media API (Django + DRF)
+# YourSpace (Django + DRF)
 
-A small social media app built with Django and Django REST Framework. Users can post, like, and view profiles. It includes a simple HTML frontend that talks to the API.
+YourSpace is a small, ad-free social media app built with Django and Django REST Framework. Users can post, like, and view profiles. It includes a simple HTML frontend that talks to the API.
 
 
 ---

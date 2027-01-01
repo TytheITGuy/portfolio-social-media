@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Log in | SocialApp</title>
+    <title>Log in | YourSpace</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -15,7 +15,7 @@
 <div class="login-page">
 
   <section class="login-hero">
-    <div class="brand">SocialApp</div>
+    <div class="brand"><span class="logo-mark">YS</span>YourSpace</div>
     <h1>Say it.<br>Share it.</h1>
     <p class="hero-sub">A social feed with no ads and no noise. Just you and the people you care about.</p>
 
@@ -34,7 +34,7 @@
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ next }}">
 
-      <div class="panel-brand">SocialApp</div>
+      <div class="panel-brand"><span class="logo-mark">YS</span>YourSpace</div>
       <h2>Welcome back</h2>
       <p class="subtitle">Log in to see what's new.</p>
 
