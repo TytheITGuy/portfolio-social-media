@@ -19,7 +19,10 @@
   <div class="nav-links">
     <a href="/feed/">Feed</a>
     <a href="/profile/{{ request.user.username }}/">Profile</a>
-    <a href="/logout/">Logout</a>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
   </div>
 </nav>
 

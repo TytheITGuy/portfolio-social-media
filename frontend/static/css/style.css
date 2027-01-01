@@ -211,3 +211,24 @@ button:active {
     background: rgba(255, 255, 255, 0.14);
     color: white;
 }
+
+
+.nav-links form {
+    margin: 0;
+}
+
+.nav-links button {
+    background: none;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-links button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+}

@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 
 @login_required
@@ -14,4 +14,6 @@ def profile_view(request, username):
     })
 
 def home(request):
-    return render(request, "frontend/home.html")
+    if request.user.is_authenticated:
+        return redirect("feed")
+    return redirect("login")

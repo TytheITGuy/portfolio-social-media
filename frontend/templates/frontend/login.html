@@ -1,7 +1,61 @@
-<h2>Login</h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | SocialApp</title>
 
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Login</button>
-</form>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+<div class="login-page">
+
+  <section class="login-hero">
+    <div class="brand">SocialApp</div>
+    <h1>Say it.<br>Share it.</h1>
+    <p class="hero-sub">A social feed with no ads and no noise. Just you and the people you care about.</p>
+
+    <div class="hero-card">
+      <strong>maya</strong>
+      <span>Finally got my Django tests passing.</span>
+    </div>
+    <div class="hero-card">
+      <strong>jordan</strong>
+      <span>Leg day done. Now to survive the stairs.</span>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <form class="login-form" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <div class="panel-brand">SocialApp</div>
+      <h2>Welcome back</h2>
+      <p class="subtitle">Log in to see what's new.</p>
+
+      {% if form.errors %}
+        <p class="form-error">That username and password didn't match. Please try again.</p>
+      {% endif %}
+
+      <label for="id_username">Username</label>
+      <input type="text" name="username" id="id_username"
+             value="{{ form.username.value|default:'' }}"
+             autocomplete="username" autofocus required>
+
+      <label for="id_password">Password</label>
+      <input type="password" name="password" id="id_password"
+             autocomplete="current-password" required>
+
+      <button type="submit" class="btn-login">Log in</button>
+    </form>
+  </section>
+
+</div>
+
+</body>
+</html>
